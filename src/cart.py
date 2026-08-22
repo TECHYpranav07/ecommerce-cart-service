@@ -13,6 +13,8 @@ def calculate_item_total(price: float, quantity: int) -> float:
     Calculates line item subtotal.
     Bug: Negative or zero quantities corrupt subtotal calculations.
     """
+    if quantity <= 0:
+        return 0.0
     return price * quantity
 
 def calculate_cart_tax(items: list) -> float:
@@ -24,7 +26,7 @@ def calculate_cart_tax(items: list) -> float:
     """
     total_tax = 0.0
     for item in items:
-        category = item["category"]
-        rate = TAX_RATES[category]  # KeyError on unknown categories
+        category = item.get("category", "standard")
+        rate = TAX_RATES.get(category, TAX_RATES["standard"])
         total_tax += item["price"] * item["quantity"] * rate
     return round(total_tax, 2)
