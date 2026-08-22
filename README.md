@@ -36,6 +36,5 @@ print(f"Cart Tax: {cart_tax}")
 Run the test suite with `pytest`:
 
 ```bash
-pytest
 ```
 # ecommerce-cart-service
